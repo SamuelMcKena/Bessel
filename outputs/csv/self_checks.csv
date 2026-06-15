@@ -1,0 +1,7 @@
+check,pass,value
+inverse_design_round_trip,True,1.8070036208091741e-16
+energy_conservation_lossless_ASM,True,2.285588252041601e-16
+sampling_QA_not_fail,True,0.2538505328491022
+interface_correction_recovers_zone,True,1.0
+analytic_core_diameter,True,3.0
+analytic_zmax,True,150.00000000000003

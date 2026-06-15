@@ -1,0 +1,21 @@
+section,quantity,value
+laser,wavelength,1029.0 nm
+laser,pulse energy in,5 µJ
+laser,rep rate,100 kHz
+laser,beam diameter,4 mm (assumed 1/e^2 diameter)
+slm,pixel pitch,8 µm
+slm,blaze period,20 px = 160 µm
+slm,carrier,6.25 lines/mm
+4F,+1 order angle,6.43 mrad
+4F,order shift at f=200 mm,1.29 mm
+target,ell,5
+target,equiv l=0 first-zero diameter,3 µm
+target,Bessel length,150 µm
+design,sample kr,1.603e+06 1/m
+design,SLM kr,3.158e+04 1/m
+design,SLM axicon gamma,0.5925 deg
+design,relay magnification to sample,0.0197
+design,w0 at sample,39.4 µm
+energy,total transmission,0.262
+energy,sample pulse energy,1.31 µJ
+target,vortex main-ring radius,4 µm

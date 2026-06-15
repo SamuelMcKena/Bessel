@@ -1,0 +1,1 @@
+Synthetic signed map rendered with the study diverging colormap and symmetric color limits centered on zero. This is the policy for Stokes components, deviations, and sensitivities.

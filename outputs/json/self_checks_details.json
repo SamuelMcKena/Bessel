@@ -1,0 +1,56 @@
+{
+  "analytic_references": {
+    "kr_sample_m_inv": 1603333.3333333333,
+    "kr_slm_m_inv": 12940.60517266251,
+    "gamma_slm_deg": 0.2428511254567136,
+    "zmax_baliyan_um": 150.00000000000003,
+    "core_radius_2405_um": 1.5,
+    "core_diameter_2405_um": 3.0,
+    "vortex_first_ring_radius_um": 2.6202841629171694,
+    "vortex_second_ring_radius_um": 4.999108065515148,
+    "magnification_to_sample": 0.008071063517253126,
+    "w0_sample_um": 16.142127034506252
+  },
+  "roundtrip": {
+    "target_core_um": 3.0,
+    "recovered_core_um": 3.0,
+    "target_length_um": 150.0,
+    "recovered_length_um": 150.00000000000003,
+    "core_relative_error": 0.0,
+    "length_relative_error": 1.8070036208091741e-16,
+    "pass": true
+  },
+  "energy_conservation": {
+    "power_drift_fraction": 2.285588252041601e-16,
+    "pass": true
+  },
+  "sampling_report": {
+    "qa_status": "marginal",
+    "device_grid_label": "downsampled",
+    "device_downsample": 4,
+    "pupil_N": 512,
+    "pupil_dx_um": 32.0,
+    "pupil_window_mm": 16.384,
+    "phase_frequency_lpmm": 8.30956127982979,
+    "pupil_nyquist_lpmm": 15.625,
+    "phase_sampling_label": "pass",
+    "focal_dx_um": 0.25122070312500006,
+    "focal_kt_nyquist_over_kr": 7.799569355087367,
+    "focal_sampling_label": "pass",
+    "k_medium_m_inv": 14898903.935391827,
+    "NA": 0.45,
+    "propagation_power_drift_fraction": 0.2538505328491022
+  },
+  "interface_metrics": {
+    "ideal_zone_um": 48.8479561330084,
+    "aberrated_zone_um": 85.53410039527614,
+    "corrected_zone_um": 48.828789770945285,
+    "fixed_threshold_peak": 82512.21084597816,
+    "ideal_absolute_zone_um": 41.99999999999999,
+    "aberrated_absolute_zone_um": 29.99999999999997,
+    "corrected_absolute_zone_um": 41.99999999999999,
+    "ideal_peak": 165024.42169195632,
+    "aberrated_peak": 100663.43298207631,
+    "corrected_peak": 165099.395154033
+  }
+}

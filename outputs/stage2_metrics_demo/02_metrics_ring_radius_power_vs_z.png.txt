@@ -1,0 +1,1 @@
+Stage 2 per-z metrics demo for the default ideal ell=3 case. Ring radius is measured from the azimuthally averaged radial intensity in each plane; ring power uses the fixed annulus defined at the peak/reference plane and is normalised to its maximum.

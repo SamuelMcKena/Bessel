@@ -1,0 +1,12 @@
+,value
+pulse_energy_at_sample_uJ,1.3122
+total_transmission,0.26244
+effective_pulses,1.0
+incubated_threshold_J_cm2,2.0
+peak_fluence_midplane_J_cm2,0.7582536339759827
+core_peak_fluence_midplane_J_cm2,0.7582536339759827
+side_lobe_peak_fluence_midplane_J_cm2,0.353485107421875
+side_to_core_peak_ratio,0.4661832025365163
+predicted_threshold_length_um,0.0
+predicted_threshold_width_um,0.0
+thresholded_xz_area_um2,0.0

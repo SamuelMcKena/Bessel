@@ -1,0 +1,1 @@
+Synthetic non-negative intensity image rendered with the study intensity colormap. The display transform is I_display = (I/I_max)^0.45, so the physical array is not modified.

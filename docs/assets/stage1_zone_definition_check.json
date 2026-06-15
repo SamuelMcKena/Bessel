@@ -1,0 +1,9 @@
+{
+  "case": "default fast ideal ell=3",
+  "canonical_peak_fwhm_um": 127.87905217418167,
+  "fixed_peak_annulus_ring_power_fwhm_um": 123.86346682009058,
+  "fixed_peak_annulus_ring_fraction_fwhm_um": 123.90963267767923,
+  "ring_radius_stable_pm10_um": 136.50000000000003,
+  "z_points": 41,
+  "note": "Fixed annulus is defined by the HWHM radii at the peak plane; adaptive per-plane annular power was rejected as a canonical axial-zone definition."
+}

@@ -1,0 +1,15 @@
+{
+  "code_version": null,
+  "config_hash": "1b63397a71caea7c",
+  "extra": {},
+  "paths": {
+    "captions_manifest": "outputs/stage0_style_demo/captions_manifest.jsonl",
+    "intensity_demo": "outputs/stage0_style_demo/00_stage0_style_intensity_demo.png",
+    "signed_demo": "outputs/stage0_style_demo/00_stage0_style_signed_demo.png"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_executable": "C:\\PhD\\.venv2\\Scripts\\python.exe",
+  "python_version": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "repo_root": "C:\\PhD\\Code",
+  "timestamp_utc": "2026-05-28T17:49:26.385246+00:00"
+}

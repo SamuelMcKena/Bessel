@@ -1,0 +1,58 @@
+{
+  "laser": {
+    "name": "PHAROS PH2",
+    "wavelength_m": 1.029e-06,
+    "max_average_power_W": 10.0,
+    "pulse_duration_s": 2.6e-13,
+    "max_pulse_energy_J": 0.00039999999999999996,
+    "rep_rate_Hz": 100000.0,
+    "input_pulse_energy_J": 4.9999999999999996e-06,
+    "beam_diameter_m": 0.004,
+    "beam_diameter_definition": "assumed 1/e^2 diameter",
+    "divergence_x_mrad": 0.35,
+    "divergence_y_mrad": 0.33
+  },
+  "slm": {
+    "name": "phase-only LCoS SLM",
+    "resolution_x": 1920,
+    "resolution_y": 1080,
+    "pixel_pitch_m": 8e-06,
+    "phase_bits": 8,
+    "fill_factor": 0.93,
+    "active_width_m": 0.015359999999999999,
+    "active_height_m": 0.00864,
+    "blaze_period_px": 20,
+    "first_order": 1,
+    "phase_wrap": 6.283185307179586,
+    "flip_x": false,
+    "flip_y": false,
+    "rotate_180": false,
+    "invert_gray": false
+  },
+  "design": {
+    "ell": 5,
+    "target_core_diameter_m": 3e-06,
+    "target_bessel_length_m": 0.00015,
+    "n_axicon": 1.5,
+    "n_medium": 1.0,
+    "kr_sample_m_inv": 1603333.3333333333,
+    "kr_slm_m_inv": 31575.076621296525,
+    "magnification_to_sample": 0.019693394982097625,
+    "gamma_slm_deg": 0.5925391693126465,
+    "w0_sample_m": 3.938678996419525e-05,
+    "equivalent_l0_first_zero_diameter_m": 3e-06,
+    "vortex_main_ring_radius_m": 4.001423934948176e-06
+  },
+  "zernike": {
+    "piston_waves": 0.0,
+    "tip_x_waves": 0.0,
+    "tilt_y_waves": 0.0,
+    "defocus_waves": 0.0,
+    "astig_0_waves": 0.0,
+    "astig_45_waves": 0.0,
+    "coma_x_waves": 0.0,
+    "coma_y_waves": 0.0,
+    "spherical_waves": 0.0
+  },
+  "notes": "8-bit wrapped phase mask: axicon + vortex + blaze + optional Zernike. Check orientation with a low-power alignment test before exposing samples."
+}

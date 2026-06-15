@@ -1,0 +1,1 @@
+Normalised radial intensity J_l(rho)^2 for several Bessel orders. For ell>0 the annular peak occurs at the first zero of J_l prime; for ell=0 the core reference used by the current inverse design is the first zero of J0 at rho approximately 2.405.

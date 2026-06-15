@@ -1,0 +1,6 @@
+{
+  "design_summary_csv": "c:\\PhD\\Code\\Full Code\\More_Code_AAA\\PHAROS_SLM_Bessel_Digital_Twin\\outputs\\current_design_summary.csv",
+  "metrics_csv": "c:\\PhD\\Code\\Full Code\\More_Code_AAA\\PHAROS_SLM_Bessel_Digital_Twin\\outputs\\current_case_metrics.csv",
+  "mask_png": "c:\\PhD\\Code\\Full Code\\More_Code_AAA\\PHAROS_SLM_Bessel_Digital_Twin\\masks\\PHAROS_1029nm_Bessel_l5_D3um_L150um_Blaze20px.png",
+  "mask_json": "c:\\PhD\\Code\\Full Code\\More_Code_AAA\\PHAROS_SLM_Bessel_Digital_Twin\\masks\\PHAROS_1029nm_Bessel_l5_D3um_L150um_Blaze20px.json"
+}

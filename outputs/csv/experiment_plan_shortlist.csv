@@ -1,0 +1,4 @@
+label,ell,target_core_um,target_length_um,input_energy_uJ,sample_energy_uJ,gamma_slm_deg,M_to_sample,peak_fluence_J_cm2,threshold_J_cm2,side_to_core_peak_ratio,png,json
+ell0_core3_L150,0,3.0,150.0,10.0,2.6244,0.2428511254567136,0.008071063517253126,29.94983634875075,0.8029538686943561,0.16175224661244686,outputs\holograms\ell0_core3_L150.png,outputs\holograms\ell0_core3_L150.json
+ell3_core3_L150,3,3.0,150.0,10.0,2.6244,0.2428511254567136,0.008071063517253126,5.433536495404893,0.8029538686943561,0.331622158799044,outputs\holograms\ell3_core3_L150.png,outputs\holograms\ell3_core3_L150.json
+ell5_core4_L200,5,4.0,200.0,20.0,5.2488,0.18213882128508033,0.008071063517253126,5.430312445666307,0.8029538686943561,0.2973299600133175,outputs\holograms\ell5_core4_L200.png,outputs\holograms\ell5_core4_L200.json
