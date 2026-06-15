@@ -23,6 +23,8 @@ _tmp_*.ipynb
 pytest-cache-files-*/
 **/pytest-cache-files-*/
 **/outputs/pytest_tmp*/
+Publication_Study/outputs/notebook_triage/
+**/outputs/notebook_triage/
 
 # Local backups and IDE copies.
 *~
@@ -42,6 +44,9 @@ Publication_Study/archive/backups/
 Publication_Study/archive/old_outputs/
 *.zip
 *.mp4
+
+# Editable-install build artefacts (never commit).
+*.egg-info/
 
 # OS junk files.
 Thumbs.db
