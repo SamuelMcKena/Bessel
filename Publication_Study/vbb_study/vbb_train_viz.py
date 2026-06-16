@@ -337,10 +337,12 @@ def plot_train_visualiser(
                 complex_field_image(field, grid, ax=axes[2 * row, col], title=core_title)
             else:
                 axes[2 * row, col].imshow(vbb_style.display_scale(amp, gamma=0.70), extent=_extent_um(grid), origin="lower", cmap=vbb_style.INTENSITY_CMAP)
+                vbb_style.style_image_axes(axes[2 * row, col], dark=True)
                 axes[2 * row, col].set_title(title if row == 0 else "")
                 axes[2 * row, col].set_xlabel(f"x [um, {plane_label} grid]")
                 axes[2 * row, col].set_ylabel(("ideal amp" if row == 0 else "lab amp") + f"\ny [um, {plane_label} grid]")
             im = axes[2 * row + 1, col].imshow(ph, extent=_extent_um(grid), origin="lower", cmap=vbb_style.PHASE_CMAP, vmin=-np.pi, vmax=np.pi)
+            vbb_style.style_image_axes(axes[2 * row + 1, col], dark=False)
             axes[2 * row + 1, col].set_xlabel(f"x [um, {plane_label} grid]")
             axes[2 * row + 1, col].set_ylabel(("ideal phase" if row == 0 else "lab phase") + f"\ny [um, {plane_label} grid]")
     if im is not None:
@@ -647,6 +649,7 @@ def plot_sampling_qa(
         extent=[-0.5, len(zones) - 0.5, -0.5, len(cores) - 0.5],
         interpolation="nearest",
     )
+    vbb_style.style_image_axes(ax, dark=False)
 
     # Pass/fail threshold contour at margin = 1.0
     X_c = np.arange(len(zones))

@@ -527,6 +527,7 @@ def plot_rz_fluence_pair(
             extent=[float(z_um[0]), float(z_um[-1]), float(x_um[0]), float(x_um[-1])],
             cmap=vbb_style.INTENSITY_CMAP, vmin=0.0, vmax=1.0,
         )
+        vbb_style.style_image_axes(ax, dark=True)
         if float(np.nanmin(F)) <= thr <= float(np.nanmax(F)):
             ax.contour(z_um, x_um, F, levels=[thr], colors="white", linewidths=1.2)
         ax.set_xlabel("z [µm, sample plane]")
@@ -574,6 +575,7 @@ def plot_capsule_morph(
             extent=[float(z_um[0]), float(z_um[-1]), float(x_um[0]), float(x_um[-1])],
             cmap=vbb_style.INTENSITY_CMAP, vmin=0.0, vmax=1.0,
         )
+        vbb_style.style_image_axes(ax, dark=True)
         if float(np.nanmin(F)) <= thr <= float(np.nanmax(F)):
             ax.contour(z_um, x_um, F, levels=[thr], colors="white", linewidths=1.0)
         ax.set_title(f"s={case['strength']:.2f}", fontsize=9)

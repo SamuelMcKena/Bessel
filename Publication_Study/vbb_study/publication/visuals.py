@@ -95,9 +95,9 @@ def _display_intensity(
         base = "intensity"
     if log_scale:
         return np.log10(arr + np.finfo(float).eps), f"log10 {base} [a.u.]"
-    if gamma is not None:
+    if gamma is not None and float(gamma) != 1.0:
         arr = np.maximum(arr, 0.0) ** float(gamma)
-        return arr, f"display {base}^{{gamma={float(gamma):.2g}}} [a.u.]"
+        return arr, f"display {base} (γ={float(gamma):.2g}) [a.u.]"
     return arr, f"{base} [a.u.]"
 
 
@@ -205,9 +205,17 @@ def plot_xy_intensity(
     qa_label: str | None = None,
     caveat_text: str | None = None,
 ) -> dict[str, Any]:
-    """Plot an XY intensity-like plane with explicit display metadata."""
+    """Plot an XY intensity-like plane with explicit display metadata.
+
+    By default the plane is shown with the study perceptual transform
+    (``gamma = vbb_style.DISPLAY_GAMMA``) so the Bessel side-lobes and dark core
+    stay legible. Pass ``gamma=1.0`` for a strictly linear display or
+    ``log_scale=True`` for a decade view; the metrics are unaffected either way.
+    """
 
     vbb_style.apply_style()
+    if gamma is None and not log_scale:
+        gamma = vbb_style.DISPLAY_GAMMA
     arr, default_label = _display_intensity(
         intensity,
         normalise=normalise,
@@ -232,6 +240,7 @@ def plot_xy_intensity(
         vmax=vmax,
         aspect="equal",
     )
+    vbb_style.style_image_axes(ax, dark=True)
     ax.set_xlabel(f"x [{unit}]")
     ax.set_ylabel(f"y [{unit}]")
     if title:
@@ -288,9 +297,15 @@ def plot_xz_intensity(
     qa_label: str | None = None,
     caveat_text: str | None = None,
 ) -> dict[str, Any]:
-    """Plot an XZ intensity trace with z and transverse axes in micrometres."""
+    """Plot an XZ intensity trace with z and transverse axes in micrometres.
+
+    Uses the study perceptual transform by default (see :func:`plot_xy_intensity`)
+    so the propagation cone and its faint outer fringes remain visible.
+    """
 
     vbb_style.apply_style()
+    if gamma is None and not log_scale:
+        gamma = vbb_style.DISPLAY_GAMMA
     arr, default_label = _display_intensity(
         xz,
         normalise=normalise,
@@ -317,6 +332,7 @@ def plot_xz_intensity(
         vmax=vmax,
         aspect="auto",
     )
+    vbb_style.style_image_axes(ax, dark=True)
     ax.set_xlabel("z [um]")
     ax.set_ylabel("x [um]")
     if title:
@@ -464,6 +480,7 @@ def plot_slm_phase_mask(
         vmax=np.pi,
         aspect="equal",
     )
+    vbb_style.style_image_axes(ax, dark=False)
     ax.set_xlabel(f"x [{unit}]")
     ax.set_ylabel(f"y [{unit}]")
     ax.set_title(title or "SLM wrapped phase mask")
@@ -540,6 +557,7 @@ def plot_fourier_filter_plane(
         interpolation=interpolation_method,
         aspect="equal",
     )
+    vbb_style.style_image_axes(ax, dark=True)
     ax.set_xlabel("fx [lp/mm]")
     ax.set_ylabel("fy [lp/mm]")
     ax.set_title(title or "Fourier filter plane")
@@ -621,6 +639,7 @@ def plot_pupil_plane(
         interpolation=interpolation_method,
         aspect="equal",
     )
+    vbb_style.style_image_axes(ax, dark=False)
     ax.set_xlabel(f"x [{unit}]")
     ax.set_ylabel(f"y [{unit}]")
     ax.set_title(title or "Pupil plane")

@@ -1927,6 +1927,7 @@ def _imshow_intensity(
         vmin=0.0,
         vmax=1.0,
     )
+    vbb_style.style_image_axes(ax, dark=True)
     ax.set_title(title)
     ax.set_xlabel("x [um, sample plane]")
     ax.set_ylabel("y [um, sample plane]")
@@ -1979,6 +1980,7 @@ def plot_ideal_lab_comparison(comparison: Mapping[str, Any], output_path: str | 
             vmin=0.0,
             vmax=1.0,
         )
+        vbb_style.style_image_axes(ax, dark=True)
         ax.set_title(title)
         ax.set_xlabel("x [um, sample plane]")
         ax.set_ylabel("z [um, sample plane]")

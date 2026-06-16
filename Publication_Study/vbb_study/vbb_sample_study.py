@@ -538,6 +538,7 @@ def plot_sample_result_comparison(
             vmin=0.0,
             vmax=1.0,
         )
+        vbb_style.style_image_axes(axes[0, col], dark=True)
         axes[0, col].set_title(f"{label} XY at peak depth")
         axes[0, col].set_xlabel("x [um, in-medium sample]")
         axes[0, col].set_ylabel("y [um, in-medium sample]")
@@ -551,6 +552,7 @@ def plot_sample_result_comparison(
             vmin=0.0,
             vmax=1.0,
         )
+        vbb_style.style_image_axes(axes[1, col], dark=True)
         axes[1, col].axvspan(
             float(result.metrics["zone_start_um"]),
             float(result.metrics["zone_end_um"]),

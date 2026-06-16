@@ -360,6 +360,7 @@ def sas_bl_asm_comparison(output_dir: str | Path | None = None, *, save_figure: 
         cmaps = [vbb_style.INTENSITY_CMAP, vbb_style.INTENSITY_CMAP, vbb_style.SIGNED_CMAP]
         for axis, image, title, cmap in zip(ax, images, titles, cmaps):
             im = axis.imshow(image, origin="lower", extent=extent, cmap=cmap)
+            vbb_style.style_image_axes(axis, dark=(cmap != vbb_style.SIGNED_CMAP))
             axis.set_title(title)
             axis.set_xlabel("x [um, sample plane]")
             axis.set_ylabel("y [um, sample plane]")

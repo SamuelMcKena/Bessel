@@ -501,6 +501,7 @@ def plot_pattern_gallery(cases: Sequence[Mapping[str, Any]], output_path: str | 
                 vmin=0.0,
                 vmax=1.0,
             )
+            vbb_style.style_image_axes(axes[row, col], dark=True)
             axes[row, col].set_title(f"{name} | {path}")
             axes[row, col].set_xlabel("x [um, sample plane]")
             axes[row, col].set_ylabel("y [um, sample plane]")

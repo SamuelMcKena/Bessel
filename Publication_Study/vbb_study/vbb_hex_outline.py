@@ -670,6 +670,7 @@ def plot_outline_checkpoint(
                 vmin=0.0,
                 vmax=1.0,
             )
+            vbb_style.style_image_axes(ax, dark=True)
             verts = hex_vertices(config) / BT_UM
             closed = np.vstack([verts, verts[0]])
             ax.plot(closed[:, 0], closed[:, 1], color="white", lw=0.9, alpha=0.9)

@@ -688,6 +688,7 @@ def plot_hex_ring_checkpoint(ideal: Mapping[str, Any], lab: Mapping[str, Any], o
             vmin=0.0,
             vmax=1.0,
         )
+        vbb_style.style_image_axes(axes[0, col], dark=True)
         contour = polygon_contour_samples(case["config"])
         axes[0, col].plot(contour["x_m"] / BT_UM, contour["y_m"] / BT_UM, color="white", lw=0.9, alpha=0.9)
         axes[0, col].set_title(label)
@@ -707,6 +708,7 @@ def plot_hex_ring_checkpoint(ideal: Mapping[str, Any], lab: Mapping[str, Any], o
             vmax=1.0,
             interpolation="bilinear",
         )
+        vbb_style.style_image_axes(axes[1, col], dark=True)
         axes[1, col].set_xlabel("z [um, sample plane]")
         axes[1, col].set_ylabel("x [um, sample plane]")
     cb0 = fig.colorbar(xy_artist, ax=axes[0, :], shrink=0.9)

@@ -1174,7 +1174,7 @@ def plot_total_and_analyzer_panel(
 		axis.set_title(label)
 		axis.set_xlabel("x [um, sample plane]")
 		axis.set_ylabel("y [um, sample plane]")
-		axis.grid(False)
+		vbb_style.style_image_axes(axis, dark=True)
 	if artist is not None:
 		cbar = fig.colorbar(artist, ax=axes, shrink=0.94, pad=0.01)
 		cbar.set_label("display intensity [a.u.]")
@@ -1216,7 +1216,7 @@ def plot_analyzer_family_grid(
 			)
 			axis.set_title(label if row == 0 else "")
 			axis.set_xlabel("x [um, sample plane]")
-			axis.grid(False)
+			vbb_style.style_image_axes(axis, dark=True)
 			if col == 0:
 				axis.set_ylabel(f"{row_label}\ny [um, sample plane]")
 			else:
@@ -1282,7 +1282,7 @@ def plot_polarization_quiver(
 	ax.set_title(f"{case['mode']} | l={case['ell']} | polarization quiver")
 	ax.set_xlabel("x [um, sample plane]")
 	ax.set_ylabel("y [um, sample plane]")
-	ax.grid(False)
+	vbb_style.style_image_axes(ax, dark=True)
 	cbar = fig.colorbar(image, ax=ax, pad=0.02)
 	cbar.set_label("display intensity [a.u.]")
 	return fig

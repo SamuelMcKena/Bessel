@@ -243,6 +243,7 @@ def plot_radial_profile_waterfall(
 		vmin=0.0,
 		vmax=1.0,
 	)
+	vbb_style.style_image_axes(ax_img, dark=True)
 	ax_img.plot(ring_radius_um, z_um, color=vbb_style.CATEGORICAL_PALETTE[5], linewidth=2.1)
 	ax_img.set_title("Azimuthal-mean profile vs z")
 	ax_img.set_xlabel("radius r [um, sample plane]")
@@ -316,6 +317,7 @@ def plot_annotated_bessel_region(
 		vmin=0.0,
 		vmax=1.0,
 	)
+	vbb_style.style_image_axes(ax_img, dark=True)
 	if np.isfinite(start_um) and np.isfinite(end_um) and end_um > start_um:
 		ax_img.axvspan(start_um, end_um, color="#f2c14e", alpha=0.12)
 		ax_side.axhspan(start_um, end_um, color="#f2c14e", alpha=0.12)

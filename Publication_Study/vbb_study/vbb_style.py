@@ -25,6 +25,19 @@ INTENSITY_CMAP = "inferno"
 SIGNED_CMAP = "RdBu_r"
 PHASE_CMAP = "twilight"
 
+# Default perceptual display exponent for intensity-like heatmaps. Bessel and
+# vortex profiles carry most of their diagnostic structure (side lobes, the dark
+# core, ring contrast) in the lowest decade of intensity, which a linear scale
+# crushes to black. A square-root display (gamma = 0.5) is the documented
+# transform that makes that structure legible without distorting the metrics,
+# which are always computed on the raw grid upstream.
+DISPLAY_GAMMA = 0.5
+
+# Backing colour for sequential intensity heatmaps. It matches the low end of
+# the inferno map so any padding, masked pixels, or NaNs read as "no signal"
+# rather than as a bright artefact.
+IMAGE_BACKGROUND = "#000000"
+
 CATEGORICAL_PALETTE = (
     "#0072B2",  # blue
     "#D55E00",  # vermillion
@@ -125,6 +138,45 @@ def apply_style(*, inline_dpi: int = INLINE_DPI, save_dpi: int = SAVE_DPI) -> No
             "figure.constrained_layout.use": True,
         }
     )
+
+
+def style_image_axes(
+    ax: plt.Axes,
+    *,
+    frame: bool = True,
+    dark: bool = True,
+) -> plt.Axes:
+    """Prepare an Axes that holds a raster image (a heatmap).
+
+    The study theme enables a light grid and hides the top/right spines, which
+    is right for line plots but wrong for images: gridlines printed *on top of*
+    an intensity map are visual noise that can be mistaken for real fringes, and
+    a half-open frame looks broken around a filled raster. Every heatmap should
+    call this once, after ``imshow``/``pcolormesh``, so the grid never lands on
+    the data and the image keeps a clean bounding box.
+
+    Parameters
+    ----------
+    ax:
+        The image Axes to clean up.
+    frame:
+        If true, restore a full four-sided bounding box around the image.
+    dark:
+        If true, set the low-signal backing colour used for sequential
+        intensity maps. Pass false for signed/diverging or phase maps, where a
+        neutral backing reads better.
+    """
+
+    ax.grid(False)
+    ax.set_axisbelow(False)
+    if frame:
+        for spine in ax.spines.values():
+            spine.set_visible(True)
+            spine.set_linewidth(0.8)
+            spine.set_edgecolor("#3a3a3a")
+    if dark:
+        ax.set_facecolor(IMAGE_BACKGROUND)
+    return ax
 
 
 def display_scale(
@@ -360,6 +412,9 @@ __all__ = [
     "captions_manifest_path",
     "csv_name",
     "display_scale",
+    "DISPLAY_GAMMA",
+    "IMAGE_BACKGROUND",
+    "style_image_axes",
     "figure_name",
     "intensity_image_kwargs",
     "save_figure",

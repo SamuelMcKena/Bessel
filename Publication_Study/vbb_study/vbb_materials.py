@@ -660,6 +660,7 @@ def plot_feature_geometry(
         extent=extent_xy,
         cmap=vbb_style.INTENSITY_CMAP,
     )
+    vbb_style.style_image_axes(ax[0], dark=True)
     if np.nanmin(F_xy) <= threshold <= np.nanmax(F_xy):
         ax[0].contour(x_um, x_um, F_xy, levels=[threshold], colors="white", linewidths=1.2)
     ax[0].set_title("XY threshold contour")
@@ -670,6 +671,7 @@ def plot_feature_geometry(
 
     xz_display = vbb_style.display_scale(F_xz, gamma=0.55)
     im1 = ax[1].imshow(xz_display, origin="lower", aspect="auto", extent=extent_xz, cmap=vbb_style.INTENSITY_CMAP)
+    vbb_style.style_image_axes(ax[1], dark=True)
     if np.nanmin(F_xz) <= threshold <= np.nanmax(F_xz):
         ax[1].contour(z_um, x_um, F_xz, levels=[threshold], colors="white", linewidths=1.2)
     ax[1].axvspan(float(geom["xz_threshold_start_um"]), float(geom["xz_threshold_end_um"]), color="white", alpha=0.10, lw=0)

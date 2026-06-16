@@ -562,6 +562,7 @@ def plot_capsule_rz_pair(cases: Sequence[Mapping[str, Any]], output_path: str | 
             vmin=0.0,
             vmax=1.0,
         )
+        vbb_style.style_image_axes(ax, dark=True)
         if np.nanmin(F) <= geom["threshold_J_cm2"] <= np.nanmax(F):
             ax.contour(z_um, x_um, F, levels=[geom["threshold_J_cm2"]], colors="white", linewidths=1.1)
         ax.set_title(f"{geom['lab_or_ideal']} | a={geom['apodization_strength']:.2f}")

@@ -36,6 +36,8 @@ import numpy as np
 from scipy import special as sp
 from scipy.ndimage import map_coordinates
 
+from vbb_study import vbb_style
+
 try:
     import colorcet as cc
     _CYCLIC_CMAP = cc.cm.CET_C2      # perceptually-uniform isoluminant cyclic
@@ -60,13 +62,16 @@ __all__ = [
 # Internal helpers (also importable for unit tests)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _field_to_rgba(U: np.ndarray) -> np.ndarray:
+def _field_to_rgba(U: np.ndarray, *, gamma: float = 0.5) -> np.ndarray:
     """2-D complex field → H×W×4 uint8 RGBA.
 
     Encoding: phase is mapped to the cyclic colourmap (_CYCLIC_CMAP) so that
     a full 2π phase rotation visits every colour exactly once.  The RGB
-    channels are then multiplied by the normalised amplitude (|U|/max|U|),
-    making zero-amplitude regions black.
+    channels are then multiplied by a perceptual amplitude brightness
+    ``(|U|/max|U|) ** gamma``, making zero-amplitude regions black while keeping
+    the faint outer rings of a Bessel/vortex field visible.  A linear brightness
+    (gamma = 1) buries everything below the main ring in near-black, which is why
+    the default is the study square-root display.
 
     Convention: phase = −π maps to colourmap position 0; phase = +π maps to
     colourmap position 1 (same colour, completing the cycle).
@@ -74,7 +79,10 @@ def _field_to_rgba(U: np.ndarray) -> np.ndarray:
     U = np.asarray(U, dtype=complex)
     amp = np.abs(U)
     peak = float(amp.max())
-    brightness = (amp / peak) if peak > 0.0 else np.zeros_like(amp)   # [0, 1]
+    if peak > 0.0:
+        brightness = (amp / peak) ** float(gamma)                    # [0, 1]
+    else:
+        brightness = np.zeros_like(amp)
     phase_norm = (np.angle(U) + math.pi) / _TWOPI % 1.0               # [0, 1)
 
     # Evaluate cyclic colourmap at each pixel's phase
@@ -100,18 +108,29 @@ def _azimuthal_power_spectrum(intensities: np.ndarray) -> np.ndarray:
 
 def _radial_profile_4cut(I_2d: np.ndarray, N: int, dx_m: float
                           ) -> tuple[np.ndarray, np.ndarray]:
-    """Azimuthal average over 4 radial cuts (0°, 45°, 90°, 135°)."""
+    """True azimuthal average of a transverse plane, binned by radius.
+
+    The earlier implementation sampled only four integer-rounded rays, which
+    produced a visibly jagged curve that misrepresented the smooth |J_ℓ|² rings.
+    This averages every pixel into radial bins (one bin per pixel of radius),
+    so the returned profile is the genuine azimuthal mean and reads cleanly
+    against the analytic overlay.
+    """
+    I = np.asarray(I_2d, dtype=float)
     n_r = N // 2
+    centre = (N - 1) / 2.0
+    yy, xx = np.indices(I.shape)
+    r_pix = np.hypot(xx - centre, yy - centre).ravel()
+    bin_idx = np.floor(r_pix).astype(int)
+    keep = bin_idx < n_r
+    bin_idx = bin_idx[keep]
+    vals = I.ravel()[keep]
+    summed = np.bincount(bin_idx, weights=vals, minlength=n_r)
+    counts = np.bincount(bin_idx, minlength=n_r).astype(float)
+    counts[counts == 0.0] = 1.0
+    profile = summed / counts
     r_um = np.arange(n_r) * dx_m * 1e6
-    cx, cy = N // 2, N // 2
-    profiles = []
-    for ang_deg in (0, 45, 90, 135):
-        theta = math.radians(ang_deg)
-        rs = np.arange(n_r)
-        cols = np.clip((cx + rs * math.cos(theta)).astype(int), 0, N - 1)
-        rows = np.clip((cy + rs * math.sin(theta)).astype(int), 0, N - 1)
-        profiles.append(np.asarray(I_2d, dtype=float)[rows, cols])
-    return r_um, np.mean(profiles, axis=0)
+    return r_um, profile
 
 
 def _add_phase_colorbar(ax: plt.Axes, fig: plt.Figure) -> None:
@@ -239,6 +258,7 @@ def complex_field_image(
         extent = [float(x[0]), float(x[-1]), float(x[0]), float(x[-1])]
 
     ax.imshow(rgba, origin="lower", extent=extent, interpolation="nearest")
+    vbb_style.style_image_axes(ax, dark=False)
     if extent is not None:
         ax.set_xlabel("x (µm)")
         ax.set_ylabel("y (µm)")
@@ -340,52 +360,61 @@ def linked_field_views(
     ext_crop = [float(x_crop_um[0]), float(x_crop_um[-1]),
                 float(x_crop_um[0]), float(x_crop_um[-1])]
 
-    # ── Panel 1: transverse intensity ────────────────────────────────────────
-    im1 = ax1.imshow(I_transverse, origin="lower", extent=ext_crop,
+    # ── Panel 1: transverse intensity (perceptual display) ───────────────────
+    I_disp = vbb_style.display_scale(I_transverse, gamma=vbb_style.DISPLAY_GAMMA)
+    im1 = ax1.imshow(I_disp, origin="lower", extent=ext_crop, vmin=0.0, vmax=1.0,
                      cmap=_INTENSITY_CMAP, interpolation="bilinear")
-    fig.colorbar(im1, ax=ax1, label="|U|² [a.u.]", fraction=0.046, pad=0.04)
+    cb1 = fig.colorbar(im1, ax=ax1, fraction=0.046, pad=0.04)
+    cb1.set_label("display |U|² (γ=0.5) [a.u.]")
+    vbb_style.style_image_axes(ax1, dark=True)
     ax1.set_xlabel("x (µm)")
     ax1.set_ylabel("y (µm)")
-    ax1.set_title(f"|U|²  z = {z_um[z_idx]:.1f} µm")
+    ax1.set_title(f"Transverse |U|²   z = {z_um[z_idx]:.1f} µm")
 
     # ── Panel 2: domain-coloured phase (surface plane, cropped) ─────────────
     rgba = _field_to_rgba(Ex_crop)
     ax2.imshow(rgba, origin="lower", extent=ext_crop, interpolation="nearest")
+    vbb_style.style_image_axes(ax2, dark=False)
     ax2.set_xlabel("x (µm)")
     ax2.set_ylabel("y (µm)")
-    ax2.set_title(f"Phase · amplitude  [surface plane, ℓ={ell}]")
+    ax2.set_title(f"Phase · amplitude   [surface plane, ℓ={ell}]")
     _add_phase_colorbar(ax2, fig)
 
-    # ── Panel 3: longitudinal x–z slice ─────────────────────────────────────
+    # ── Panel 3: longitudinal x–z slice (perceptual display) ─────────────────
     ext_xz = [float(z_um[0]), float(z_um[-1]),
                float(x_crop_um[0]), float(x_crop_um[-1])]
-    im3 = ax3.imshow(xz, origin="lower", extent=ext_xz, cmap=_INTENSITY_CMAP,
-                     aspect="auto", interpolation="bilinear")
-    fig.colorbar(im3, ax=ax3, label="|U|² [a.u.]", fraction=0.046, pad=0.04)
-    ax3.axvline(x=z_um[z_idx], color="cyan", lw=0.9, ls="--",
+    xz_disp = vbb_style.display_scale(xz, gamma=vbb_style.DISPLAY_GAMMA)
+    im3 = ax3.imshow(xz_disp, origin="lower", extent=ext_xz, vmin=0.0, vmax=1.0,
+                     cmap=_INTENSITY_CMAP, aspect="auto", interpolation="bilinear")
+    cb3 = fig.colorbar(im3, ax=ax3, fraction=0.046, pad=0.04)
+    cb3.set_label("display |U|² (γ=0.5) [a.u.]")
+    vbb_style.style_image_axes(ax3, dark=True)
+    ax3.axvline(x=z_um[z_idx], color="#67e8f9", lw=1.0, ls="--",
                 label=f"z = {z_um[z_idx]:.0f} µm")
     ax3.set_xlabel("z (µm)")
     ax3.set_ylabel("x (µm)")
     ax3.set_title("Longitudinal x–z")
-    ax3.legend(fontsize=7, loc="upper right")
+    ax3.legend(fontsize=7, loc="upper right", framealpha=0.85)
 
-    # ── Panel 4: radial profile + analytic J_ℓ overlay ──────────────────────
+    # ── Panel 4: radial profile + analytic J_ℓ overlay (both peak-normalised) ─
     r_um, I_radial = _radial_profile_4cut(I_peak, N_crop, dx_crop_m)
     r_fine_um = np.linspace(0.0, float(r_um[-1]), 4096)
     J_analytic = np.abs(sp.jn(ell, kr * r_fine_um * _UM)) ** 2
-    peak_I = float(I_radial.max()) or 1.0
-    peak_J = float(J_analytic.max()) or 1.0
-    J_norm = J_analytic / peak_J * peak_I
+    I_norm = I_radial / (float(I_radial.max()) or 1.0)
+    J_norm = J_analytic / (float(J_analytic.max()) or 1.0)
 
-    ax4.plot(r_um, I_radial, color="#0072B2", lw=1.5, label="Engine (4-cut avg)")
-    ax4.plot(r_fine_um, J_norm, color="#D55E00", lw=1.0, ls="--",
-             label=f"|J_{{{ell}}}(k_r r)|² (analytic)")
-    ax4.axvline(x=ring_r_um, color="#009E73", lw=1.2, ls=":",
-                label=f"Ring  r = {ring_r_um:.2f} µm")
+    ax4.plot(r_um, I_norm, color="#0072B2", lw=1.8, label="Engine (azimuthal avg)")
+    ax4.plot(r_fine_um, J_norm, color="#D55E00", lw=1.1, ls="--",
+             label=f"|J$_{{{ell}}}$(k$_r$ r)|² (analytic)")
+    ax4.axvline(x=ring_r_um, color="#009E73", lw=1.3, ls=":",
+                label=f"ring  r = {ring_r_um:.2f} µm")
     ax4.set_xlabel("r (µm)")
-    ax4.set_ylabel("|U|² [a.u.]")
-    ax4.set_title(f"Radial profile  z = {z_um[peak_idx]:.1f} µm (peak)")
-    ax4.legend(fontsize=7)
+    ax4.set_ylabel("normalised |U|² [a.u.]")
+    ax4.set_xlim(0.0, float(r_um[-1]))
+    ax4.set_ylim(0.0, 1.05)
+    ax4.grid(True, alpha=0.3)
+    ax4.set_title(f"Radial profile   z = {z_um[peak_idx]:.1f} µm (peak)")
+    ax4.legend(fontsize=7, framealpha=0.85)
 
     # ── Suptitle ─────────────────────────────────────────────────────────────
     tag = f"ℓ = {ell}"
@@ -455,22 +484,40 @@ def azimuthal_order_panel(
     ax_polar.set_title("Ring intensity (azimuthal)", fontsize=9, pad=12)
 
     # ── Right: power bar chart ────────────────────────────────────────────────
+    # The m=0 (mean ring intensity) term dominates an azimuthally uniform ring,
+    # so a linear axis flattens every harmonic to zero and carries no
+    # information.  A log axis with a tight order range reveals the actual
+    # azimuthal modulation, which is the diagnostic that matters for the
+    # discrete N-fold / hexagon work.
     orders = np.arange(n_orders)
     colors = [
         "#D55E00" if m == n_order_highlight else "#0072B2"
         for m in orders
     ]
-    max_show = min(max(20, n_order_highlight + 6), n_orders)
-    ax_bar.bar(orders[:max_show], frac[:max_show], color=colors[:max_show], width=0.75)
-    if n_order_highlight < n_orders:
+    ell_orders = 2 * int(ell) if ell is not None else 0
+    max_show = int(min(max(n_order_highlight + 4, ell_orders + 4, 10), n_orders))
+    floor = 1e-6
+    heights = np.maximum(frac[:max_show], floor)
+    ax_bar.bar(orders[:max_show], heights, bottom=floor,
+               color=colors[:max_show], width=0.8)
+    ax_bar.set_yscale("log")
+    ax_bar.set_ylim(floor, 1.4)
+    if n_order_highlight < max_show:
         ax_bar.axvline(x=n_order_highlight, color="#D55E00", lw=1.0, ls="--",
                        label=f"m = {n_order_highlight} (hex readiness)")
-        ax_bar.legend(fontsize=8)
+    ax_bar.text(0.97, 0.96, f"m=0 (mean): {frac[0]:.3f}",
+                transform=ax_bar.transAxes, ha="right", va="top", fontsize=8,
+                bbox={"boxstyle": "round,pad=0.2", "facecolor": "#f4f4f4",
+                      "edgecolor": "#bdbdbd", "linewidth": 0.6})
+    if n_order_highlight < max_show:
+        ax_bar.legend(fontsize=8, loc="upper left")
     ax_bar.set_xlabel("Azimuthal order m")
-    ax_bar.set_ylabel("Power fraction")
+    ax_bar.set_ylabel("Power fraction (log)")
+    ax_bar.grid(True, axis="y", alpha=0.3)
     ell_tag = f"  (ℓ = {ell})" if ell is not None else ""
     ax_bar.set_title(f"Azimuthal order spectrum{ell_tag}", fontsize=9)
     ax_bar.set_xlim(-0.5, max_show - 0.5)
+    ax_bar.set_xticks(np.arange(0, max_show, 1 if max_show <= 12 else 2))
 
     if title:
         fig.suptitle(title, fontsize=11)
